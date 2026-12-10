@@ -1,0 +1,5 @@
+layout {
+	pane command="lua" {
+		args "tools.lua" "dev"
+	}
+}
