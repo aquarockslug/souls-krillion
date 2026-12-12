@@ -15,8 +15,8 @@ Full API reference: `ref/littlejs.md` (grep it before hand-rolling anything).
   objects, copying state poses onto them. Side effects live here, kept obvious.
 - The game is singleplayer: there is no network layer, so `state.js` is the single
   source of truth for game state.
-- `src/sprites.js` and future entity files — thin views (EngineObject subclasses)
-  with visual config only; no game rules in `update()`.
+- Entity files (if added) — thin views (EngineObject subclasses) with visual
+  config only; no game rules in `update()`.
 - Naming: stages read as data flow (`advanceClock`, `computeBobPoses`), so
   `step = pipe(advanceClock(dt), computeBobPoses)` shows the frame pipeline.
 
@@ -102,7 +102,7 @@ class Player extends EngineObject
 - Prefer world-space drawing (`drawTile`, `drawRect`, `drawCircle`, `drawText`); most draw
   functions take a `screenSpace` parameter if you need pixels.
 
-## 3D (this game is 3D — built into the engine, not three.js)
+## 3D (reference only — this game is 2D; built into the engine, not three.js)
 
 - Setup is one line at the top of `gameInit`: `new l.Render3DPlugin;`. It creates `render3D` and
   draws the scene automatically each frame. Do NOT declare `render3D` in game code, and never

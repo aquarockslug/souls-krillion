@@ -7,12 +7,12 @@ const clone = (value) => JSON.parse(JSON.stringify(value));
 
 /** The six built-in tiers; an answer's category decides how deep it sinks. */
 export const DEFAULT_CATEGORIES = [
-	{ id: "plankton", name: "Plankton", points: 10, color: "#afbdcb" },
-	{ id: "too-clever", name: "Too Clever", points: 15, color: "#ffb16b" },
-	{ id: "schooler", name: "Schooler", points: 30, color: "#79cfdf" },
-	{ id: "rare", name: "Rare", points: 60, color: "#6af0bb" },
-	{ id: "deep-cut", name: "Deep Cut", points: 85, color: "#c49aff" },
-	{ id: "krillion", name: "One in a Krillion", points: 100, color: "#ff5896" },
+	{ id: "plankton", name: "Plankton", points: 10, color: "#9c968a" },
+	{ id: "too-clever", name: "Too Clever", points: 15, color: "#c9a05a" },
+	{ id: "schooler", name: "Schooler", points: 30, color: "#e0913c" },
+	{ id: "rare", name: "Rare", points: 60, color: "#ff8c1a" },
+	{ id: "deep-cut", name: "Deep Cut", points: 85, color: "#ff6a2a" },
+	{ id: "krillion", name: "One in a Krillion", points: 100, color: "#ff4d14" },
 ];
 
 /** The shipped expedition, in the original version-1 pack format (points per answer). */
@@ -124,7 +124,7 @@ export function migrate(input) {
 						id: `legacy-${answer.points}`,
 						name: `${answer.points} points`,
 						points: answer.points,
-						color: "#9bacc5",
+						color: "#8a8478",
 					};
 					pack.categories.push(category);
 				}

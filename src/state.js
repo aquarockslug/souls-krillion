@@ -218,17 +218,5 @@ const smoothDepth = curry((dt, state) => {
 export const step = (state, input, dt) =>
 	pipe(advanceClock(dt), applyActions(input.actions), advanceTimers(dt), smoothDepth(dt))(state);
 
-/** The ocean zone the given depth (metres) falls in, '' near the surface. */
-export const landmark = (depth) =>
-	depth < 200
-		? ""
-		: depth < 1000
-			? "SUNLIGHT FADES ABOVE"
-			: depth < 4000
-				? "THE MIDNIGHT ZONE"
-				: depth < 6000
-					? "THE ABYSSAL ZONE"
-					: "THE HADAL ZONE";
-
 /** Freeze a state so accidental writes throw (dev builds only). */
 export const freezeState = (state) => Object.freeze(state);
