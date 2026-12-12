@@ -19,8 +19,8 @@ export const DEFAULT_CATEGORIES = [
 const DEMO_V1 = {
 	format: "deep-dive",
 	version: 1,
-	title: "Below the obvious",
-	description: "Seven little tests of your big, strange brain. Find the less obvious answer.",
+	title: "Example Question Pack",
+	description: "Find the least obvious answer.",
 	seconds: 25,
 	questions: [
 		{

@@ -294,7 +294,7 @@ function buildUI() {
 }
 
 function buildHome() {
-	label(vec2(0, 200), vec2(800, 130), "DEEP DIVE", {
+	label(vec2(0, 200), vec2(800, 130), "Krillion Souls", {
 		color: hex("#ffe8c8"),
 		textHeight: 104,
 		outline: 4,
