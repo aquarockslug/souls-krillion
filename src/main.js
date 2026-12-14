@@ -11,8 +11,7 @@ const { vec2, Color, clamp, min, max, ceil, round, mainCanvasSize } = l;
 // the UI lays out in a virtual 900px-tall canvas centred on (0, 0); +y is down
 const NATIVE_H = 900;
 
-const hex = (h, a = 1) =>
-	new Color(...[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), a);
+const hex = (h, a = 1) => Object.assign(new Color().setHex(h), { a });
 
 const INK = hex("#ede6da");
 const MUTED = hex("#918a7d");
@@ -188,6 +187,11 @@ function gameUpdate() {
 	if (!PRODUCTION) freezeState(state);
 	runCues();
 	consumeEvents();
+	if (l.keyWasPressed("Escape") && state.run?.phase === "confirm") push({ kind: "retry" });
+	if (l.keyWasPressed("Enter")) {
+		if (state.screen === "home" || state.screen === "results") push({ kind: "begin" });
+		else if (state.run?.phase === "result") push({ kind: "next" });
+	}
 	syncUI();
 }
 
@@ -562,17 +566,5 @@ function updateUI() {
 			ui.guess.click(false);
 	}
 }
-
-window.addEventListener("keydown", (e) => {
-	if (!state) return;
-	const run = state.run;
-	if (e.key === "Escape") {
-		if (run?.phase === "confirm") push({ kind: "retry" });
-	} else if (e.key === "Enter") {
-		if (state.screen === "home") push({ kind: "begin" });
-		else if (state.screen === "results" && !e.repeat) push({ kind: "begin" });
-		else if (run?.phase === "result") push({ kind: "next" });
-	}
-});
 
 l.engineInit(gameInit, gameUpdate, gameUpdatePost, gameRender, gameRenderPost);
