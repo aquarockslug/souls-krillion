@@ -6,7 +6,7 @@
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
 /** The six built-in tiers; an answer's category decides how deep it sinks. */
-export const DEFAULT_CATEGORIES = [
+const DEFAULT_CATEGORIES = [
 	{ id: "plankton", name: "Plankton", points: 10, color: "#9c968a" },
 	{ id: "too-clever", name: "Too Clever", points: 15, color: "#c9a05a" },
 	{ id: "schooler", name: "Schooler", points: 30, color: "#e0913c" },
@@ -112,7 +112,7 @@ const DEMO_V1 = {
 };
 
 /** Upgrade a version-1 pack (points per answer) to version 2 (categories), like the original. */
-export function migrate(input) {
+function migrate(input) {
 	const pack = clone(input);
 	if (pack.version === 1) {
 		pack.categories = clone(DEFAULT_CATEGORIES);
@@ -140,11 +140,11 @@ export function migrate(input) {
 export const DEMO_PACK = migrate(DEMO_V1);
 
 /** Case/whitespace/unicode-insensitive form used for every comparison. */
-export const normalize = (text) =>
+const normalize = (text) =>
 	String(text).normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
 
 /** True when the two normalized strings are one edit apart (typo, drop/extra letter, adjacent swap). */
-export function oneOff(a, b) {
+function oneOff(a, b) {
 	const left = Array.from(a);
 	const right = Array.from(b);
 	if (Math.abs(left.length - right.length) > 1) return false;
@@ -181,7 +181,7 @@ export function oneOff(a, b) {
 
 export const categoryOf = (pack, id) => pack.categories.find((c) => c.id === id);
 
-export const pointsOf = (pack, answer) => categoryOf(pack, answer.category).points;
+const pointsOf = (pack, answer) => categoryOf(pack, answer.category).points;
 
 /** The deepest a perfect run of this pack could sink, in points. */
 export const maxPoints = (pack) =>

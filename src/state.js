@@ -4,7 +4,7 @@ import { categoryOf, matchAnswer } from "./pack.js";
 /** Every point earned sinks the diver this many metres. */
 export const METERS_PER_POINT = 10;
 /** The reading pause before a prompt's clock starts, in seconds. */
-export const READ_SECONDS = 3;
+const READ_SECONDS = 3;
 /** How fast the visible depth chases the target (fraction per 60fps frame). */
 const DEPTH_EASE = 0.035;
 

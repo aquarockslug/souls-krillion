@@ -1,23 +1,19 @@
+import ebgaramond from "../assets/EBGaramond.ttf";
 import favicon from "../assets/favicon.png";
+import titleArt from "../assets/title.jpg";
 import * as l from "../vendor/littlejs.esm.js";
 import { categoryOf, DEMO_PACK, maxCategoryPoints, maxPoints, TIER_GLYPHS } from "./pack.js";
 import { freezeState, initialState, METERS_PER_POINT, step } from "./state.js";
 
 // biome-ignore format: un-prefix frequently used littlejs functions
-const { vec2, Color, clamp, min, max, ceil, round } = l;
+const { vec2, Color, clamp, min, max, ceil, round, mainCanvasSize } = l;
 
-/** The UI lays out in a virtual 900-pixel-tall canvas, centred on (0, 0). */
+// the UI lays out in a virtual 900px-tall canvas centred on (0, 0); +y is down
 const NATIVE_H = 900;
 
 const hex = (h, a = 1) =>
-	new Color(
-		parseInt(h.slice(1, 3), 16) / 255,
-		parseInt(h.slice(3, 5), 16) / 255,
-		parseInt(h.slice(5, 7), 16) / 255,
-		a,
-	);
+	new Color(...[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), a);
 
-// Dark palette with orange highlights
 const INK = hex("#ede6da");
 const MUTED = hex("#918a7d");
 const ORANGE = hex("#ff8c1a");
@@ -34,18 +30,16 @@ const BLOCK_LINE = hex("#57525f");
 const TRACK = hex("#1b1922");
 const CLEAR = new Color(0, 0, 0, 0);
 
-// --- shell state (all side effects live here) ---
-let state = initialState(DEMO_PACK); // state.js owns the game rules
+let state = initialState(DEMO_PACK);
 let saved = { best: 0, sound: true };
 let soundOn = true;
 let recordBeaten = false;
-let pendingActions = []; // UI/keyboard events queued for the next step()
-const cues = []; // {at, fn} — frame-synced sound scheduling
-
-// UI bookkeeping
-let ui = {}; // refs to widgets updated per frame
-let uiKey = ""; // what the current widgets represent
+let pendingActions = [];
+const cues = [];
+let ui = {};
+let uiKey = "";
 let toastUntil = 0;
+let titleTile;
 
 const push = (action) => pendingActions.push(action);
 
@@ -55,9 +49,9 @@ window.onload = () => {
 		window.l = l;
 		Object.defineProperty(window, "state", { get: () => state });
 		window.pushAction = push; // drive the game from the console/CDP in tests
-		new EventSource("/esbuild").addEventListener("change", () => location.reload()); // reload on rebuild
+		new EventSource("/esbuild").addEventListener("change", () => location.reload());
 	}
-	document.body.style.backgroundColor = "#0a0910"; // dark page behind the canvas
+	document.body.style.backgroundColor = "#0a0910";
 	// favicon can't be referenced from index.html, so it's imported and injected here
 	const link = document.createElement("link");
 	link.rel = "icon";
@@ -65,13 +59,9 @@ window.onload = () => {
 	document.head.append(link);
 };
 
-// ---------------------------------------------------------------------------
-// Sound (ZzFX only — no hand-rolled WebAudio)
-
 const WAVE = { sine: 0, triangle: 1 };
 const S = {};
 
-/** A zzfx Sound for a simple tone; slide 1 is ~500 Hz/s, so convert the sweep. */
 const makeTone = (freq, dur, type = "sine", vol = 0.2, endFreq = freq) =>
 	new l.Sound([
 		vol,
@@ -102,10 +92,9 @@ function runCues() {
 }
 
 function playChime(points) {
-	const notes = [0, 1, 2, points / maxCategoryPoints(state.pack) > 0.8 ? 4 : 3];
-	notes.forEach((note, i) => {
-		cue(i * 0.1, () => S.chime[note].play());
-	});
+	[0, 1, 2, points / maxCategoryPoints(state.pack) > 0.8 ? 4 : 3].forEach((note, i) =>
+		cue(i * 0.1, () => S.chime[note].play()),
+	);
 }
 
 const playSplash = () => {
@@ -113,7 +102,6 @@ const playSplash = () => {
 	S.splashNoise.play();
 };
 
-/** Turn the pure state's event list into sounds, toasts and save writes. */
 function consumeEvents() {
 	for (const event of state.events) {
 		switch (event.type) {
@@ -164,10 +152,7 @@ function toggleSound() {
 	if (soundOn) S.beep.play();
 }
 
-// ---------------------------------------------------------------------------
-// Engine callbacks
-
-function gameInit() {
+async function gameInit() {
 	new l.UISystemPlugin();
 	l.uiSystem.nativeHeight = NATIVE_H;
 	l.uiSystem.defaultFont = "monospace";
@@ -180,7 +165,16 @@ function gameInit() {
 	l.uiSystem.defaultLineWidth = 1;
 	l.uiSystem.defaultShadowColor = new Color(0, 0, 0, 0.35);
 	l.uiSystem.defaultShadowOffset = vec2(3, -3);
-
+	try {
+		const face = new FontFace("EB Garamond", `url(${ebgaramond})`);
+		await face.load();
+		document.fonts.add(face);
+		l.uiSystem.defaultFont = '"EB Garamond", serif';
+	} catch {
+		// monospace stays the fallback
+	}
+	titleTile = l.loadSprite(titleArt);
+	await l.spritesReady;
 	initSounds();
 	saved = l.readSaveData("deepdive", { best: 0, sound: true });
 	soundOn = saved.sound !== false;
@@ -190,10 +184,8 @@ function gameInit() {
 function gameUpdate() {
 	const input = { actions: pendingActions };
 	pendingActions = [];
-
 	state = step(state, input, l.timeDelta);
-	if (!PRODUCTION) freezeState(state); // catch accidental writes in dev
-
+	if (!PRODUCTION) freezeState(state);
 	runCues();
 	consumeEvents();
 	syncUI();
@@ -203,10 +195,6 @@ function gameUpdatePost() {}
 function gameRender() {}
 function gameRenderPost() {}
 
-// ---------------------------------------------------------------------------
-// UI widgets
-
-/** Answer field: Enter submits without leaving edit mode (unlike stock UITextInput). */
 class GuessInput extends l.UITextInput {
 	onKeyDown(e) {
 		if (e.key === "Enter") {
@@ -220,16 +208,12 @@ class GuessInput extends l.UITextInput {
 function panel(pos, size, o = {}) {
 	const p = new l.UIObject(pos, size);
 	p.anchor.set(o.ax ?? 0, o.ay ?? 0);
-	if (o.color) p.color = o.color;
 	p.lineWidth = o.lineWidth ?? 1;
 	p.lineColor = o.lineColor ?? LINE;
-	if (o.transparent) {
-		p.color = CLEAR;
-		p.lineWidth = 0;
-		p.shadowColor = CLEAR;
-	}
-	if (o.cornerRadius) p.cornerRadius = o.cornerRadius;
 	p.canBeHover = o.hover ?? false;
+	if (o.color) p.color = o.color;
+	if (o.cornerRadius) p.cornerRadius = o.cornerRadius;
+	if (o.transparent) Object.assign(p, { color: CLEAR, lineWidth: 0, shadowColor: CLEAR });
 	return p;
 }
 
@@ -239,10 +223,8 @@ function label(pos, size, text, o = {}) {
 	t.textColor = o.color ?? INK;
 	if (o.textHeight) t.textHeight = o.textHeight;
 	if (o.textWidth) t.textWidth = o.textWidth;
-	if (o.outline) {
-		t.textLineWidth = o.outline;
-		t.textLineColor = o.outlineColor ?? hex("#05040a");
-	}
+	t.textLineWidth = o.outline ?? 0;
+	t.textLineColor = o.outlineColor ?? hex("#05040a");
 	return t;
 }
 
@@ -294,22 +276,25 @@ function buildUI() {
 }
 
 function buildHome() {
-	label(vec2(0, 200), vec2(800, 130), "Krillion Souls", {
-		color: hex("#ffe8c8"),
-		textHeight: 104,
-		outline: 4,
-		outlineColor: EMBER,
-	});
-	label(vec2(0, -30), vec2(680, 44), state.pack.title, { color: INK, textHeight: 32 });
-	button(vec2(0, -205), vec2(560, 86), "BEGIN DESCENT", () => push({ kind: "begin" }), {
+	ui.bg = new l.UITile(vec2(), vec2(), titleTile, hex("#a09888"));
+	label(vec2(0, -300), vec2(680, 44), state.pack.title, { color: INK, textHeight: 32, outline: 3 });
+	button(vec2(0, -160), vec2(560, 86), "BEGIN DESCENT", () => push({ kind: "begin" }), {
 		...primary,
 		textHeight: 30,
 	});
 	if (saved.best > 0)
-		label(vec2(0, -330), vec2(600, 26), `BEST · ${saved.best.toLocaleString()} m`, {
+		label(vec2(0, -30), vec2(600, 26), `BEST · ${saved.best.toLocaleString()} m`, {
 			color: ORANGE,
 			textHeight: 20,
+			outline: 3,
 		});
+}
+
+function sizeBackground() {
+	if (!ui.bg) return;
+	const side = max(NATIVE_H, (mainCanvasSize.x * NATIVE_H) / mainCanvasSize.y);
+	ui.bg.size.set(side, side);
+	ui.bg.localPos.set(0, (NATIVE_H - side) / 2);
 }
 
 function buildPlay() {
@@ -317,11 +302,11 @@ function buildPlay() {
 	const pack = state.pack;
 	const n = pack.questions.length;
 
-	// HUD: depth and score boxes
-	ui.depthValue = hudBox(-1, "DEPTH", ORANGE);
-	ui.scoreValue = hudBox(1, "SCORE", EMBER);
+	const hud = panel(vec2(0, 30), vec2(215, 100), { ay: -1, color: hex("#131118", 0.93) });	hud.addChild(label(vec2(0, 28), vec2(180, 18), "DEPTH", { color: MUTED, textHeight: 13 }));
+	ui.depthValue = hud.addChild(
+		label(vec2(0, -10), vec2(195, 42), "0", { color: ORANGE, textHeight: 30 }),
+	);
 
-	// round blocks + prompt counter
 	const shown = min(n, 30);
 	for (let i = 0; i < shown; i++)
 		panel(vec2((i - (shown - 1) / 2) * 18, -44), vec2(13, 13), {
@@ -335,7 +320,6 @@ function buildPlay() {
 		textHeight: 14,
 	});
 
-	// the prompt card (hidden once the round is locked and the reward shows)
 	if (run.phase !== "result") {
 		panel(vec2(0, 95), vec2(700, 215));
 		label(vec2(0, 95), vec2(640, 110), pack.questions[run.index].prompt, { textHeight: 34 });
@@ -399,18 +383,6 @@ function buildPlay() {
 				);
 		},
 		{ ax: -1, ay: -1, ...quiet, textHeight: 16 },
-	);
-}
-
-function hudBox(side, title, valueColor) {
-	const box = panel(vec2(-side * 128, -78), vec2(215, 100), {
-		ax: side,
-		ay: 1,
-		color: hex("#131118", 0.93),
-	});
-	box.addChild(label(vec2(0, 28), vec2(180, 18), title, { color: MUTED, textHeight: 13 }));
-	return box.addChild(
-		label(vec2(0, -10), vec2(195, 42), "0", { color: valueColor, textHeight: 30 }),
 	);
 }
 
@@ -483,12 +455,10 @@ function buildReward(run) {
 			{ color: tierColor, textHeight: 26 },
 		),
 	);
-
-	const last = run.index + 1 === state.pack.questions.length;
 	button(
 		vec2(0, -330),
 		vec2(620, 84),
-		last ? "SURFACE" : "DESCEND ▼",
+		run.index + 1 === state.pack.questions.length ? "SURFACE" : "DESCEND ▼",
 		() => push({ kind: "next" }),
 		{ ...primary, textHeight: 26 },
 	);
@@ -510,12 +480,10 @@ function buildResults() {
 		color: ORANGE,
 		textHeight: 70,
 	});
-	label(
-		vec2(0, 162),
-		vec2(840, 28),
-		`${run.total.toLocaleString()} / ${maxPoints(pack).toLocaleString()} points`,
-		{ color: MUTED, textHeight: 20 },
-	);
+	label(vec2(0, 162), vec2(840, 28), `${run.total.toLocaleString()} / ${maxPoints(pack).toLocaleString()} points`, {
+		color: MUTED,
+		textHeight: 20,
+	});
 	if (saved.best > 0)
 		label(
 			vec2(0, 120),
@@ -544,7 +512,6 @@ function buildResults() {
 	});
 }
 
-/** A full-screen dim that also swallows clicks, so dialogs are modal. */
 function dimmer() {
 	const dim = panel(vec2(), vec2(4000, 2000), { color: hex("#05040a", 0.72), lineWidth: 0 });
 	dim.shadowColor = CLEAR;
@@ -567,8 +534,8 @@ function showToast(text) {
 	toastUntil = l.time + 4.5;
 }
 
-/** Per-frame widget updates: numbers, clock, progress bar, focus. */
 function updateUI() {
+	sizeBackground();
 	if (toastUntil && l.time > toastUntil && ui.toastPanel) {
 		ui.toastPanel.visible = false;
 		toastUntil = 0;
@@ -577,7 +544,6 @@ function updateUI() {
 	if (state.screen !== "play" || !run) return;
 
 	if (ui.depthValue) ui.depthValue.text = `${round(state.depth).toLocaleString()}m`;
-	if (ui.scoreValue) ui.scoreValue.text = run.total.toLocaleString();
 
 	if (run.phase === "reading" && ui.countdown) ui.countdown.text = `${max(1, ceil(run.readLeft))}`;
 
@@ -597,7 +563,6 @@ function updateUI() {
 	}
 }
 
-// Enter/Escape shortcuts
 window.addEventListener("keydown", (e) => {
 	if (!state) return;
 	const run = state.run;
