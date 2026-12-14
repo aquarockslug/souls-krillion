@@ -2,7 +2,7 @@ import ebgaramond from "../assets/EBGaramond.ttf";
 import favicon from "../assets/favicon.png";
 import titleArt from "../assets/title.jpg";
 import * as l from "../vendor/littlejs.esm.js";
-import { categoryOf, DEMO_PACK, maxCategoryPoints, maxPoints, TIER_GLYPHS } from "./pack.js";
+import { categoryOf, DEFAULT_PACK, maxCategoryPoints, maxPoints, TIER_GLYPHS } from "./pack.js";
 import { freezeState, initialState, METERS_PER_POINT, step } from "./state.js";
 
 // biome-ignore format: un-prefix frequently used littlejs functions
@@ -29,7 +29,7 @@ const BLOCK_LINE = hex("#57525f");
 const TRACK = hex("#1b1922");
 const CLEAR = new Color(0, 0, 0, 0);
 
-let state = initialState(DEMO_PACK);
+let state = initialState(DEFAULT_PACK);
 let saved = { best: 0, sound: true };
 let soundOn = true;
 let recordBeaten = false;
@@ -306,7 +306,8 @@ function buildPlay() {
 	const pack = state.pack;
 	const n = pack.questions.length;
 
-	const hud = panel(vec2(0, 30), vec2(215, 100), { ay: -1, color: hex("#131118", 0.93) });	hud.addChild(label(vec2(0, 28), vec2(180, 18), "DEPTH", { color: MUTED, textHeight: 13 }));
+	const hud = panel(vec2(0, 30), vec2(215, 100), { ay: -1, color: hex("#131118", 0.93) });
+	hud.addChild(label(vec2(0, 28), vec2(180, 18), "DEPTH", { color: MUTED, textHeight: 13 }));
 	ui.depthValue = hud.addChild(
 		label(vec2(0, -10), vec2(195, 42), "0", { color: ORANGE, textHeight: 30 }),
 	);
@@ -484,10 +485,15 @@ function buildResults() {
 		color: ORANGE,
 		textHeight: 70,
 	});
-	label(vec2(0, 162), vec2(840, 28), `${run.total.toLocaleString()} / ${maxPoints(pack).toLocaleString()} points`, {
-		color: MUTED,
-		textHeight: 20,
-	});
+	label(
+		vec2(0, 162),
+		vec2(840, 28),
+		`${run.total.toLocaleString()} / ${maxPoints(pack).toLocaleString()} points`,
+		{
+			color: MUTED,
+			textHeight: 20,
+		},
+	);
 	if (saved.best > 0)
 		label(
 			vec2(0, 120),

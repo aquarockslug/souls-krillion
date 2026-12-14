@@ -1,0 +1,1166 @@
+ Areas
+
+    Anor Londo
+    Ash Lake
+    Battle of Stoicism
+    Battle of Stoicism Gazebo
+    Blighttown
+    Chasm of the Abyss
+    Crystal Cave
+    Darkroot Basin
+    Darkroot Garden
+    Demon Ruins
+    Depths
+    Firelink Altar
+    Firelink Shrine
+    Kiln of the First Flame
+    Lordran
+    Lost Izalith
+    New Londo Ruins
+    Oolacile Sanctuary
+    Oolacile Township
+    Painted World of Ariamis
+    Quelaag's Domain
+    Royal Wood
+    Sanctuary Garden
+    Sen's Fortress
+    The Abyss
+    The Catacombs
+    The Duke's Archives
+    The Great Hollow
+    Tomb of the Giants
+    Undead Asylum
+    Undead Burg
+    Undead Parish
+    Valley of Drakes
+
+Bosses
+
+    Asylum Demon
+    Bell Gargoyles
+    Black Dragon Kalameet
+    Capra Demon
+    Ceaseless Discharge
+    Centipede Demon
+    Chaos Witch Quelaag
+    Crossbreed Priscilla
+    Dark Sun Gwyndolin
+    Demon Firesage
+    Dragon Slayer Ornstein & Executioner Smough
+    Gaping Dragon
+    Gravelord Nito
+    Gwyn, Lord of Cinder
+        Ending
+    Hydra
+    Iron Golem
+    Knight Artorias
+    Manus, Father of the Abyss
+    Moonlight Butterfly
+    Parasitic Wall Hugger
+    Pinwheel
+    Sanctuary Guardian
+    Seath the Scaleless
+    Sif, the Great Grey Wolf
+    Stray Demon
+    Taurus Demon
+    The Bed of Chaos
+    The Four Kings
+    Undead Dragon
+
+Classes
+
+    Bandit
+    Cleric
+    Deprived
+    Hunter
+    Knight
+    Pyromancer
+    Sorcerer
+    Thief
+    Wanderer
+    Warrior
+
+Controls
+Covenants
+
+    Blade of the Darkmoon
+    Chaos Servant
+    Darkwraith
+    Forest Hunter
+    Gravelord Servant
+        Gravelord Black Phantoms
+    Path of the Dragon
+        Dragon Head Stone
+        Dragon Torso Stone
+    Princess's Guard
+    Warrior of Sunlight
+    Way of White
+
+Credits
+Enemies
+
+    Armored Hollow
+    Armored Tusk
+    Balder Knight
+    Basilisk
+    Bat Wing Demon
+    Black Knight
+    Bloathead
+    Bloathead Sorcerer
+    Blowdart Sniper
+    Bone Tower
+    Bounding Demon of Izalith
+    Burrowing Rockworm
+    Butcher
+    Chained Prisoner
+    Channeler
+    Chaos Bug
+    Chaos Eater
+    Clan of Forest Protectors
+    Cragspider
+    Crow Demon
+    Crystal Butterfly
+    Crystal General
+    Crystal Golem
+    Crystal Lizard
+    Darkmoon Soldiers
+    Darkwraith
+    Daughter of Chaos
+    Demonic Foliage
+    Demonic Statue
+    Drake
+    Egg Carrier
+    Engorged Zombie
+    Flaming Attack Dog
+    Frog-Ray
+    Gargoyle
+    Ghosts
+    Giant
+    Giant Leech
+    Giant Mosquito
+    Giant Skeleton
+    Giant Skeleton Archer
+    Giant Stone Knight
+    Giant Undead Rat
+    Golden Crystal Golem
+    Great Feline
+    Havel, the Rock
+    Heavy Knight
+    Hollow
+    Hostile NPCs
+    Humanity Phantom
+    Infested Barbarian
+    Infested Ghoul
+    Large Undead Rat
+    Lautrec's Guard
+    Lesser Sanctuary Guardian
+    Man Eater Shell
+    Mass of Souls
+    Mimic
+    Minor Capra Demon
+    Minor Taurus Demon
+    Mushroom Child
+    Mushroom Parent
+    Necromancer
+    Painting Guardian
+    Phalanx
+    Pharis
+    Pinwheel Servant
+    Pisaca
+    Possessed Tree
+    Prowling Demon
+    Scarecrow
+    Sentinel
+    Serpent Mage
+    Serpent Soldier
+    Silver Knight
+    Skeleton
+    Skeleton Archer
+    Skeleton Baby
+    Skeleton Beast
+    Skeleton Wheel
+    Slime
+    Small Undead Rat
+    Snow Rat
+    Stone Guardian
+    Tree Lizard
+    Undead Assassin
+    Undead Attack Dog
+    Undead Crystal Soldier
+    Undead Prince Ricard
+    Undead Soldier
+    Vagrant
+    Vile Maggot
+    Wisp
+
+Faqs
+Game Mechanics
+
+    Blood Stains
+    Bonfires
+    Counter Damage
+    Criticals
+    Deflection
+    Fall Damage
+    Gestures
+    Grab Damage Reduction
+    Headshot
+    Hollowed
+    Humanity
+    Illusory Wall
+    Invasion Cooldown Timer
+    Item Discovery
+    New Game Plus
+    Overkill
+    Parry
+    Poise
+    Reinforcement Formulas
+    Sin
+        Absolution
+    Souls
+        Core of an Iron Golem
+        Fire Keeper Soul
+        Guardian Soul
+        Large Soul of a Brave Warrior
+        Large Soul of a Lost Undead
+        Large Soul of a Nameless Soldier
+        Large Soul of a Proud Knight
+        Soul of a Brave Warrior
+        Soul of a Great Hero
+        Soul of a Hero
+        Soul of a Lost Undead
+        Soul of a Nameless Soldier
+        Soul of a Proud Knight
+        Soul of Artorias
+        Soul of Gwyndolin
+        Soul of Gwyn, Lord of Cinder
+        Soul of Manus
+        Soul of Ornstein
+        Soul of Priscilla
+        Soul of Quelaag
+        Soul of Sif
+        Soul of Smough
+        Soul of the Moonlight Butterfly
+    Stagger
+    Stamina
+    Status Effects
+        Bleed
+        Curse
+            Cursed Weapons
+        Parasite Egg
+        Poison
+        Toxic
+
+Game Patches
+Gifts
+Items and Armor
+
+    Ammo
+        Dragonslayer Arrow
+        Feather Arrow
+        Fire Arrow
+        Gough's Great Arrow
+        Heavy Bolt
+        Large Arrow
+        Lightning Bolt
+        Moonlight Arrow
+        Poison Arrow
+        Sniper Bolt
+        Standard Arrow
+        Standard Bolt
+        Wood Bolt
+        Wooden Arrow
+    Armor
+        Adventurer's Set
+        Antiquated Set
+        Armor All Max
+        Armor All Min
+        Balder Set
+        Bandit Set
+        Big Hat's Set
+        Black Iron Set
+        Black Knight Set
+        Black Set
+        Black Sorcerer Set
+        Brass Set
+        Catarina Set
+        Chain Set
+        Chester's Set
+        Cleric Set
+        Crimson Set
+        Crystalline Set
+        Dark Set
+        Dingy Set
+        Eastern Set
+        Elite Cleric Armor Set
+        Elite Knight Set
+        Giant Set
+        Gold-Hemmed Black Set
+        Golem Set
+        Guardian Set
+        Havel's Set
+        Hawkeye Gough's Set
+        Hollow Soldier Set
+        Hollow Thief's Set
+        Hollow Warrior Set
+        Holy Set
+        Hunter Set
+        Iron & Sun Set
+        Knight Set
+        Lord's Blade Ciaran's Set
+        Mage Smith Set
+        Maiden Set
+        Moonlight Set
+        Ornstein's Set
+        Painting Guardian Set
+        Paladin Set
+        Pyromancer Set
+        Set of Artorias
+        Set of Favor
+        Set of the Channelers
+        Set of the Great Lord
+        Set of Thorns
+        Shadow Set
+        Silver Knight Set
+        Smough's Set
+        Sorcerer Set
+        Steel Set
+        Stone Set
+        Thief Set
+        Wanderer Set
+        Warrior Set
+        Witch Set
+        Xanthous Set
+    Bonfire Items
+        Armor Smithbox
+        Bottomless Box
+        Lordvessel
+            Altar of Sunlight
+            Altar of the Gravelord
+            Bequeathed Lord Soul Shard
+            Chamber of the Princess
+            Darkmoon Tomb
+            Lord Soul
+        Repairbox
+        Rite of Kindling
+        Weapon Smithbox
+    Chest
+        Antiquated Dress
+        Armor of Artorias
+        Armor of the Glorious
+        Armor of the Sun
+        Armor of Thorns
+        Balder Armor
+        Black Cleric Robe
+        Black Iron Armor
+        Black Knight Armor
+        Black Leather Armor
+        Black Sorcerer Cloak
+        Brass Armor
+        Brigand Armor
+        Catarina Armor
+        Chain Armor
+        Chester's Long Coat
+        Chest Max
+        Cleric Armor
+        Crimson Robe
+        Crystalline Armor
+        Dark Armor
+        Dingy Robe
+        Eastern Armor
+        Elite Cleric Armor
+        Elite Knight Armor
+        Embraced Armor of Favor
+        Giant Armor
+        Gold-Hemmed Black Cloak
+        Golem Armor
+        Gough's Armor
+        Guardian Armor
+        Hard Leather Armor
+        Havel's Armor
+        Hollow Soldier Armor
+        Hollow Thief's Leather Armor
+        Hollow Warrior Armor
+        Holy Robe
+        Knight Armor
+        Leather Armor
+        Lord's Blade Robe
+        Mage Smith Coat
+        Maiden Robe
+        Moonlight Robe
+        Ornstein's Armor
+        Painting Guardian Robe
+        Paladin Armor
+        Robe Of The Channelers
+        Robe Of The Great Lord
+        Sage Robe
+        Shadow Garb
+        Silver Knight Armor
+        Smough's Armor
+        Sorcerer Cloak
+        Steel Armor
+        Stone Armor
+        Tattered Cloth Robe
+        Wanderer Coat
+        Witch Cloak
+        Xanthous Overcoat
+    Consumables
+        Black Firebomb
+        Bloodred Moss Clump
+        Blooming Purple Moss Clump
+        Charcoal Pine Resin
+        Divine Blessing
+        Dung Pie
+        Egg Vermifuge
+        Estus Flask
+        Firebomb
+        Gold Pine Resin
+        Green Blossom
+        Miscellaneous Items
+            Alluring Skull
+            Binoculars
+            Copper Coin
+            Darksign
+            Gold Coin
+            Homeward Bone
+            Lloyd's Talisman
+            Pendant
+            Prism Stone
+            Repair Powder
+            Rubbish
+            Silver Coin
+            Silver Pendant
+            Transient Curse
+            Twin Humanities
+        Offensive Items
+        Poison Throwing Knife
+        Purging Stone
+        Purple Moss Clump
+        Recovery Items
+            Elizabeth's Mushroom
+        Rotten Pine Resin
+        Throwing Knife
+    Hands
+        Antiquated Gloves
+        Balder Gauntlets
+        Black Iron Gauntlets
+        Black Knight Gauntlets
+        Black Leather Gloves
+        Black Manchette
+        Black Sorcerer Gauntlets
+        Bracelet Of The Great Lord
+        Brass Gauntlets
+        Brigand Gauntlets
+        Catarina Gauntlets
+        Chester's Gloves
+        Cleric Gauntlets
+        Crimson Gloves
+        Crystalline Gauntlets
+        Dark Gauntlets
+        Dingy Gloves
+        Eastern Gauntlets
+        Elite Cleric Gauntlets
+        Elite Knight Gauntlets
+        Gauntlets of Artorias
+        Gauntlets of Favor
+        Gauntlets Of The Channelers
+        Gauntlets of the Vanquisher
+        Gauntlets of Thorns
+        Giant Gauntlets
+        Gold-Hemmed Black Gloves
+        Golem Gauntlets
+        Gough's Gauntlets
+        Guardian Gauntlets
+        Hands Max
+        Hard Leather Gauntlets
+        Havel's Gauntlets
+        Iron Bracelet
+        Knight Gauntlets
+        Leather Gauntlets
+        Leather Gloves
+        Lord's Blade Gloves
+        Mage Smith Gauntlets
+        Maiden Gloves
+        Moonlight Gloves
+        Ornstein's Gauntlets
+        Painting Guardian Gloves
+        Paladin Gauntlets
+        Shadow Gauntlets
+        Silver Knight Gauntlets
+        Smough's Gauntlets
+        Sorcerer Gauntlets
+        Steel Gauntlets
+        Stone Gauntlets
+        Tattered Cloth Manchette
+        Traveling Gloves
+        Traveling Gloves
+        Wanderer Manchette
+        Witch Gloves
+        Xanthous Gloves
+    Head
+        Balder Helm
+        Big Hat
+        Black Iron Helm
+        Black Knight Helm
+        Black Sorcerer Hat
+        Bloated Head
+        Bloated Sorcerer Head
+        Brass Helm
+        Brigand Hood
+        Catarina Helm
+        Chain Helm
+        Cleric Helm
+        Crown of Dusk
+        Crown of the Dark Sun
+        Crown Of The Great Lord
+        Crystalline Helm
+        Dark Mask
+        Dingy Hood
+        Eastern Helm
+        Elite Cleric Helm
+        Elite Knight Helm
+        Fang Boar Helm
+        Gargoyle Helm
+        Giant Helm
+        Gold-Hemmed Black Hood
+        Golem Helm
+        Gough's Helm
+        Guardian Helm
+        Havel's Helm
+        Head max
+        Helm of Artorias
+        Helm of Favor
+        Helm of the Wise
+        Helm of Thorns
+        Hollow Soldier Helm
+        Hollow Thief's Hood
+        Hollow Warrior Helm
+        Iron Helm
+        Knight Helm
+        Mage Smith Hat
+        Maiden Hood
+        Mask of the Child
+        Mask of the Father
+        Mask of the Mother
+        Mask of the Sealer
+        Mask of Velka
+        Ornstein's Helm
+        Painting Guardian Hood
+        Paladin Helm
+        Pharis's Hat
+        Porcelain Mask
+        Priest's Hat
+        Royal Helm
+        Sack
+        Shadow Mask
+        Silver Knight Helm
+        Six Eyed Helm Of The Channelers
+        Smough's Helm
+        Snickering Top Hat
+        Sorcerer Hat
+        Standard Helm
+        Steel Helm
+        Stone Helm
+        Sunlight Maggot
+        Symbol of Avarice
+        Tattered Cloth Hood
+        Thief Mask
+        Wanderer Hood
+        Witch Hat
+        Xanthous Crown
+    Legs
+        Anklet Of The Great Lord
+        Antiquated Skirt
+        Balder Leggings
+        Black Iron Leggings
+        Black Knight Leggings
+        Black Leather Boots
+        Black Sorcerer Boots
+        Black Tights
+        Blood Stained Skirt
+        Boots of the Explorer
+        Brass Leggings
+        Brigand Trousers
+        Catarina Leggings
+        Chain Leggings
+        Chester's Trousers
+        Cleric Leggings
+        Crimson Waistcloth
+        Crystalline Leggings
+        Dark Leggings
+        Eastern Leggings
+        Elite Cleric Leggings
+        Elite Knight Leggings
+        Giant Leggings
+        Gold-Hemmed Black Skirt
+        Golem Leggings
+        Gough's Leggings
+        Guardian Leggings
+        Hard Leather Boots
+        Havel's Leggings
+        Heavy Boots
+        Hollow Soldier Waistcloth
+        Hollow Thief's Tights
+        Hollow Warrior Waistcloth
+        Holy Trousers
+        Iron Leggings
+        Knight Leggings
+        Leather Boots
+        Leggings of Artorias
+        Leggings of Favor
+        Leggings of Thorns
+        Legs Max
+        Lord's Blade Waistcloth
+        Mage Smith Boots
+        Maiden Skirt
+        Moonlight Waistcloth
+        Ornstein's Leggings
+        Painting Guardian Waistcloth
+        Paladin Leggings
+        Shadow Leggings
+        Silver Knight Leggings
+        Smough's Leggings
+        Sorcerer Boots
+        Steel Leggings
+        Stone Leggings
+        Traveling Boots
+        Waistcloth Of The Channelers
+        Wanderer Boots
+        Witch Skirt
+        Xanthous Waistcloth
+
+Keys
+
+    Annex Key
+    Archive Tower Cell Key
+    Archive Tower Extra Key
+    Archive Tower Giant Cell Key
+    Archive Tower Giant Door Key
+    Basement Key
+    Big Pilgrim's Key
+    Blighttown Key
+    Broken Pendant
+    Cage Key
+    Crest Key
+    Crest of Artorias
+    Dungeon Cell Key
+    Key to New Londo Ruins
+    Key to the Depths
+    Key To The Seal
+    Master Key
+    Mystery Key
+    Peculiar Doll
+    Residence Key
+    Sewer Chamber Key
+    Undead Asylum F2 East Key
+    Watchtower Basement Key
+
+Links
+Media
+Miracles
+
+    Bountiful Sunlight
+    Darkmoon Blade
+    Emit Force
+    Force
+    Gravelord Greatsword Dance
+    Gravelord Sword Dance
+    Great Heal
+    Great Heal Excerpt
+    Great Lightning Spear
+    Great Magic Barrier
+    Heal
+    Homeward
+    Karmic Justice
+    Lightning Spear
+    Magic Barrier
+    Miracles
+    Miracle Synergy
+    Replenishment
+    Seek Guidance
+    Soothing Sunlight
+    Sunlight Blade
+    Sunlight Spear
+    Tranquil Walk of Peace
+    Vow of Silence
+    Wrath of the Gods
+
+Multiplayer Items
+
+    Black Eye Orb
+    Black Separation Crystal
+    Blue Eye Orb
+    Book of the Guilty
+    Cracked Red Eye Orb
+    Dragon Eye
+    Dried Finger
+    Eye of Death
+    Hello Carving
+    Help me! Carving
+    I'm Sorry Carving
+    Indictment
+    Orange Guidance Soapstone
+    Purple Coward's Crystal
+    Red Eye Orb
+    Red Sign Soapstone
+    Servant Roster
+    Souvenir of Reprisal
+    Sunlight Medal
+    Thank You Carving
+    Very Good! Carving
+    White Sign Soapstone
+
+NPCs
+
+    Alvina
+    Anastacia of Astora
+    Black Iron Tarkus
+    Crestfallen Warrior
+    Darkmoon Knightess
+    Darkstalker Kaathe
+    Gwynevere, Princess of Sunlight
+    Kingseeker Frampt
+    Kirk, Knight of Thorns
+    Knight Lautrec of Carim
+    Lord's Blade Ciaran
+    Maneater Mildred
+    Merchants
+        Andre of Astora
+        Big Hat Logan
+        Crestfallen Merchant
+        Domhnall of Zena
+        Dusk of Oolacile
+        Eingyi
+        Elizabeth
+        Giant Blacksmith
+        Griggs of Vinheim
+        Hawkeye Gough
+        Ingward
+        Laurentius of the Great Swamp
+        Marvellous Chester
+        Oswald of Carim
+        Patches
+        Petrus of Thorolund
+        Quelana of Izalith
+        Rhea of Thorolund
+        Rickert of Vinheim
+        Shiva of the East
+        Snuggly the Crow
+        Undead Merchant Female
+        Undead Merchant Male
+        Vamos
+    Oscar, Knight of Astora
+    Paladin Leeroy
+    Quelaag's Sister
+    Sieglinde of Catarina
+    Siegmeyer of Catarina
+    Solaire of Astora
+    Stone Dragon
+    The Crow
+    Vince and Nico of Thorolund
+    Witch Beatrice
+    Xanthous King, Jeremiah
+
+Online
+
+    Co-op
+    Invasion Spawn Locations
+    Online Matchmaking
+    Phantoms
+    PSN IDs
+    PvP
+        PvP Tournaments
+    Soul Sign
+
+Pyromancies
+
+    Acid Surge
+    Black Flame
+    Chaos Fire Whip
+    Chaos Storm
+    Combustion
+    Fireball
+    Fire Orb
+    Firestorm
+    Fire Surge
+    Fire Tempest
+    Fire Whip
+    Flash Sweat
+    Great Chaos Fireball
+    Great Combustion
+    Great Fireball
+    Iron Flesh
+    Poison Mist
+    Power Within
+    Toxic Mist
+    Undead Rapport
+
+Reviews
+Rings
+
+    Bellowing Dragoncrest Ring
+    Bloodbite Ring
+    Blue Tearstone Ring
+    Calamity Ring
+    Cat Covenant Ring
+    Cloranthy Ring
+    Covenant of Artorias
+    Covetous Gold Serpent Ring
+    Covetous Silver Serpent Ring
+    Cursebite Ring
+    Darkmoon Blade Covenant Ring
+    Darkmoon Seance Ring
+    Dark Wood Grain Ring
+    Dusk Crown Ring
+    East Wood Grain Ring
+    Flame Stoneplate Ring
+    Havel's Ring
+    Hawk Ring
+    Hornet Ring
+    Leo Ring
+    Lingering Dragoncrest Ring
+    Old Witch's Ring
+    Orange Charred Ring
+    Poisonbite Ring
+    Rare Ring of Sacrifice
+    Red Tearstone Ring
+    Ring of Favor and Protection
+    Ring of Fog
+    Ring of Sacrifice
+    Ring of Steel Protection
+    Ring of the Evil Eye
+    Ring of the Sun Princess
+    Ring of the Sun's Firstborn
+    Rusted Iron Ring
+    Slumbering Dragoncrest Ring
+    Speckled Stoneplate Ring
+    Spell Stoneplate Ring
+    Thunder Stoneplate Ring
+    Tiny Being's Ring
+    White Seance Ring
+    Wolf Ring
+
+Shields
+
+    Large Shields
+        Black Iron Greatshield
+        Bonewheel Shield
+        Cleansing Greatshield
+        Eagle Shield
+        Giant Shield
+        Greatshield of Artorias
+        Havel's Greatshield
+        Stone Greatshield
+        Tower Shield
+    Normal Shields
+        Balder Shield
+        Black Knight Shield
+        Bloodshield
+        Caduceus Kite Shield
+        Crest Shield
+        Dragon Crest Shield
+        East-West Shield
+        Gargoyle's Shield
+        Grass Crest Shield
+        Heater Shield
+        Hollow Soldier Shield
+        Iron Round Shield
+        Knight Shield
+        Large Leather Shield
+        Sanctus
+        Silver Knight Shield
+        Spider Shield
+        Sunlight Shield
+        Tower Kite Shield
+        Wooden Shield
+    Shields
+    Skull Lantern
+    Small Shields
+        Buckler
+        Caduceus Round Shield
+        Cracked Round Shield
+        Effigy Shield
+        Leather Shield
+        Plank Shield
+        Red And White Round Shield
+        Small Leather Shield
+        Target Shield
+        Warrior's Round Shield
+    Unique Shields
+        Crystal Ring Shield
+        Crystal Shield
+        Pierce Shield
+        Spiked Shield
+
+Sorceries
+
+    Aural Decoy
+    Cast Light
+    Chameleon
+    Crystal Magic Weapon
+    Crystal Soul Spear
+    Dark Bead
+    Dark Fog
+    Dark Orb
+    Fall Control
+    Great Heavy Soul Arrow
+    Great Magic Weapon
+    Great Soul Arrow
+    Heavy Soul Arrow
+    Hidden Body
+    Hidden Weapon
+    Homing Crystal Soulmass
+    Homing Soulmass
+    Hush
+    Magic Shield
+    Magic Weapon
+    Pursuers
+    Remedy
+    Repair
+    Resist Curse
+    Soul Arrow
+    Soul Spear
+    Strong Magic Shield
+    White Dragon Breath
+
+Spell, Miracle, and Pyromancy Tools
+
+    Catalysts
+        Beatrice's Catalyst
+        Demon's Catalyst
+        Izalith Catalyst
+        Logan's Catalyst
+        Manus Catalyst
+        Oolacile Catalyst
+        Oolacile Ivory Catalyst
+        Sorcerer's Catalyst
+        Tin Banishment Catalyst
+        Tin Crystallization Catalyst
+        Tin Darkmoon Catalyst
+    Pyromancy Flames
+        Pyromancy Flame
+        Pyromancy Flame (Ascended)
+    Spell, Miracle, and Pyromancy Tools
+    Talismans
+        Canvas Talisman
+        Darkmoon Talisman
+        Ivory Talisman
+        Sunlight Talisman
+        Talisman
+        Thorolund Talisman
+        Velka's Talisman
+
+Stats
+
+    Attunement
+    Dexterity
+    Endurance
+    Equipment Load
+    Faith
+    Hit Points
+    Intelligence
+    Resistance
+    Soul Level
+    Strength
+    Vitality
+
+Story
+Terminology
+To Do
+
+    Cleanup
+
+Trophies
+Unused Content
+Versions
+Weapons
+
+    Axes
+        Battle Axe
+        Butcher Knife
+        Crescent Axe
+        Gargoyle Tail Axe
+        Golem Axe
+        Hand Axe
+    Boss Soul Items
+    Bows
+        Black Bow of Pharis
+        Composite Bow
+        Darkmoon Bow
+        Long Bow
+        Short Bow
+    Crossbows
+        Avelyn
+        Heavy Crossbow
+        Light Crossbow
+        Sniper Crossbow
+    Curved Greatswords
+        Gravelord Sword
+        Murakumo
+        Server
+    Curved Swords
+        Falchion
+        Gold Tracer
+        Jagged Ghost Blade
+        Painting Guardian Sword
+        Quelaag's Furysword
+        Scimitar
+        Shotel
+    Daggers
+        Bandit's Knife
+        Dagger
+        Dark Silver Tracer
+        Ghost Blade
+        Parrying Dagger
+        Priscilla's Dagger
+    Fist Weapons
+        Caestus
+        Claw
+        Dark Hand
+        Dragon Bone Fist
+    Greataxes
+        Black Knight Greataxe
+        Demon's Greataxe
+        Dragon King Greataxe
+        Greataxe
+        Stone Greataxe
+    Greatbows
+        Dragonslayer Greatbow
+        Gough's Greatbow
+    Great Hammers
+        Demon's Great Hammer
+        Dragon Tooth
+        Grant
+        Great Club
+        Large Club
+        Smough's Hammer
+    Greatswords
+        Abyss Greatsword
+        Bastard Sword
+        Black Knight Sword
+        Claymore
+        Crystal Greatsword
+        Flamberge
+        Great Lord Greatsword
+        Greatsword of Artorias
+        Greatsword of Artorias (Cursed)
+        Man-serpent Greatsword
+        Moonlight Greatsword
+        Obsidian Greatsword
+        Stone Greatsword
+    Halberds
+        Black Knight Halberd
+        Gargoyle's Halberd
+        Giant's Halberd
+        Great Scythe
+        Halberd
+        Lifehunt Scythe
+        Lucerne
+        Scythe
+        Titanite Catch Pole
+    Hammers
+        Blacksmith Giant Hammer
+        Blacksmith Hammer
+        Club
+        Hammer of Vamos
+        Mace
+        Morning Star
+        Pickaxe
+        Reinforced Club
+        Warpick
+    Katanas
+        Chaos Blade
+        Iaito
+        Uchigatana
+        Washing Pole
+    Spears
+        Channeler's Trident
+        Demon's Spear
+        Dragonslayer Spear
+        Four-pronged Plow
+        Moonlight Butterfly Horn
+        Partizan
+        Pike
+        Silver Knight Spear
+        Spear
+        Winged Spear
+    Straightswords
+        Astora's Straight Sword
+        Balder Side Sword
+        Barbed Straight Sword
+        Broadsword
+        Broken Straight Sword
+        Crystal Straight Sword
+        Dark Sword
+        Drake Sword
+        Longsword
+        Shortsword
+        Silver Knight Straight Sword
+        Straight Sword Hilt
+        Sunlight Straight Sword
+    Thrusting Swords
+        Estoc
+        Mail Breaker
+        Rapier
+        Ricard's Rapier
+        Velka's Rapier
+    Ultra Greatswords
+        Black Knight Greatsword
+        Demon Great Machete
+        Dragon Greatsword
+        Greatsword
+        Zweihander
+    Weapons
+    Whips
+        Guardian Tail
+        Notched whip
+        Whip
+
+Weapon Upgrades
+
+    Chaos upgrade
+    Crystal upgrade
+    Demon Weapons
+    Divine upgrade
+    Dragon Weapons
+    Embers
+        Chaos Flame Ember
+        Crystal Ember
+        Dark Ember
+        Divine Ember
+        Enchanted Ember
+        Large Divine Ember
+        Large Ember
+        Large Flame Ember
+        Large Magic Ember
+        Very Large Ember
+    Enchanted upgrade
+    Farming
+        Humanity Farming
+        Moss Farming
+        Soul Farming
+        Upgrade Material Farming
+    Fire upgrade
+    Lightning upgrade
+    Magic upgrade
+    Normal upgrade
+    Occult upgrade
+    Raw upgrade
+    Unique equipment
+    Upgrade Materials
+        Blue Titanite Chunk
+        Blue Titanite Slab
+        Demon Titanite
+        Dragon Scale
+        Green Titanite Shard
+        Large Titanite Shard
+        Red Titanite Chunk
+        Red Titanite Slab
+        Titanite Chunk
+        Titanite Shard
+        Titanite Slab
+        Twinkling Titanite
+        White Titanite Chunk
+        White Titanite Slab
+
+
