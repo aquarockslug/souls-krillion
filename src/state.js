@@ -10,20 +10,26 @@ const DEPTH_EASE = 0.035;
 
 /**
  * The whole game as one plain value:
+ * - `packs`   every expedition available this build
+ * - `pack`    the selected expedition
  * - `screen`  'home' | 'play' | 'results'
  * - `run`     the active dive (see newRun), null outside a dive
  * - `depth`   the visible depth in metres, eased toward `targetDepth`
  * - `events`  one-frame list of side-effect requests (sounds, toasts) for the shell
  */
-export const initialState = (pack) => ({
-	pack,
-	screen: "home",
-	run: null,
-	depth: 0,
-	targetDepth: 0,
-	time: 0,
-	events: [],
-});
+export const initialState = (packs, packId) => {
+	const list = Array.isArray(packs) ? packs : [packs];
+	return {
+		packs: list,
+		pack: list.find((pack) => pack.id === packId) ?? list[0],
+		screen: "home",
+		run: null,
+		depth: 0,
+		targetDepth: 0,
+		time: 0,
+		events: [],
+	};
+};
 
 const newRun = (pack) => ({
 	index: 0,
@@ -52,6 +58,8 @@ function act(state, action) {
 			return state.screen === "play" ? state : beginRun(state);
 		case "home":
 			return { ...state, screen: "home", run: null, targetDepth: 0 };
+		case "select":
+			return selectPack(state, action.packId);
 		case "submit":
 			return submitAnswer(state, action.text);
 		case "skip":
@@ -74,6 +82,13 @@ function beginRun(state) {
 		{ ...state, screen: "play", run: newRun(state.pack), targetDepth: 0 },
 		{ type: "splash" },
 	);
+}
+
+/** Pick the expedition shown on the home screen. */
+function selectPack(state, packId) {
+	const pack = state.packs.find((p) => p.id === packId);
+	if (state.screen !== "home" || !pack || pack === state.pack) return state;
+	return { ...state, pack };
 }
 
 function submitAnswer(state, text) {

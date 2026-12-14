@@ -2,7 +2,7 @@ import ebgaramond from "../assets/EBGaramond.ttf";
 import favicon from "../assets/favicon.png";
 import titleArt from "../assets/title.jpg";
 import * as l from "../vendor/littlejs.esm.js";
-import { categoryOf, DEFAULT_PACK, maxCategoryPoints, maxPoints, TIER_GLYPHS } from "./pack.js";
+import { categoryOf, PACKS, maxCategoryPoints, maxPoints, TIER_GLYPHS } from "./pack.js";
 import { freezeState, initialState, METERS_PER_POINT, step } from "./state.js";
 
 // biome-ignore format: un-prefix frequently used littlejs functions
@@ -29,8 +29,8 @@ const BLOCK_LINE = hex("#57525f");
 const TRACK = hex("#1b1922");
 const CLEAR = new Color(0, 0, 0, 0);
 
-let state = initialState(DEFAULT_PACK);
-let saved = { best: 0, sound: true };
+let state = initialState(PACKS);
+let saved = { best: {}, sound: true };
 let soundOn = true;
 let recordBeaten = false;
 let pendingActions = [];
@@ -91,9 +91,9 @@ function runCues() {
 }
 
 function playChime(points) {
-	[0, 1, 2, points / maxCategoryPoints(state.pack) > 0.8 ? 4 : 3].forEach((note, i) =>
-		cue(i * 0.1, () => S.chime[note].play()),
-	);
+	[0, 1, 2, points / maxCategoryPoints(state.pack) > 0.8 ? 4 : 3].forEach((note, i) => {
+		cue(i * 0.1, () => S.chime[note].play());
+	});
 }
 
 const playSplash = () => {
@@ -135,10 +135,13 @@ function consumeEvents() {
 	}
 }
 
+const bestFor = (packId) => saved.best?.[packId] ?? 0;
+
 function saveBest(depthMeters) {
 	const depth = round(depthMeters);
-	recordBeaten = depth > (saved.best || 0);
-	saved.best = max(saved.best || 0, depth);
+	const best = bestFor(state.pack.id);
+	recordBeaten = depth > best;
+	saved.best = { ...saved.best, [state.pack.id]: max(best, depth) };
 	l.writeSaveData("deepdive", { best: saved.best, sound: soundOn });
 }
 
@@ -175,7 +178,10 @@ async function gameInit() {
 	titleTile = l.loadSprite(titleArt);
 	await l.spritesReady;
 	initSounds();
-	saved = l.readSaveData("deepdive", { best: 0, sound: true });
+	saved = l.readSaveData("deepdive", { best: {}, sound: true });
+	// older saves stored one global best number; keep it with the first pack
+	if (typeof saved.best === "number") saved.best = { [PACKS[0].id]: saved.best };
+	if (!saved.best || typeof saved.best !== "object") saved.best = {};
 	soundOn = saved.sound !== false;
 	l.setSoundEnable(soundOn);
 }
@@ -255,6 +261,7 @@ function syncUI() {
 	const run = state.run;
 	const key = [
 		state.screen,
+		state.pack.id,
 		run?.phase,
 		run?.index,
 		run?.pending ? run.pending.matches.length : "",
@@ -282,12 +289,31 @@ function buildUI() {
 function buildHome() {
 	ui.bg = new l.UITile(vec2(), vec2(), titleTile, hex("#a09888"));
 	label(vec2(0, -300), vec2(680, 44), state.pack.title, { color: INK, textHeight: 32, outline: 3 });
-	button(vec2(0, -160), vec2(560, 86), "BEGIN DESCENT", () => push({ kind: "begin" }), {
+	label(vec2(0, -252), vec2(680, 28), state.pack.description, {
+		color: MUTED,
+		textHeight: 18,
+		outline: 2,
+	});
+
+	state.packs.forEach((pack, i) => {
+		const x = (i - (state.packs.length - 1) / 2) * 184;
+		const active = pack.id === state.pack.id;
+		button(
+			vec2(x, -202),
+			vec2(172, 40),
+			pack.title.toUpperCase(),
+			() => push({ kind: "select", packId: pack.id }),
+			{ ...(active ? primary : quiet), textHeight: 15 },
+		);
+	});
+
+	button(vec2(0, -120), vec2(560, 86), "BEGIN DESCENT", () => push({ kind: "begin" }), {
 		...primary,
 		textHeight: 30,
 	});
-	if (saved.best > 0)
-		label(vec2(0, -30), vec2(600, 26), `BEST · ${saved.best.toLocaleString()} m`, {
+	const best = bestFor(state.pack.id);
+	if (best > 0)
+		label(vec2(0, -30), vec2(600, 26), `BEST · ${best.toLocaleString()} m`, {
 			color: ORANGE,
 			textHeight: 20,
 			outline: 3,
@@ -494,20 +520,21 @@ function buildResults() {
 			textHeight: 20,
 		},
 	);
-	if (saved.best > 0)
+	const best = bestFor(pack.id);
+	if (best > 0)
 		label(
 			vec2(0, 120),
 			vec2(720, 26),
 			recordBeaten
-				? `NEW RECORD · ${saved.best.toLocaleString()} m`
-				: `BEST · ${saved.best.toLocaleString()} m`,
+				? `NEW RECORD · ${best.toLocaleString()} m`
+				: `BEST · ${best.toLocaleString()} m`,
 			{ color: EMBER, textHeight: 19 },
 		);
 	button(vec2(-170, 58), vec2(300, 64), "DIVE AGAIN", () => push({ kind: "begin" }), {
 		...primary,
 		textHeight: 20,
 	});
-	button(vec2(170, 58), vec2(300, 64), "HOME", () => push({ kind: "home" }), { textHeight: 20 });
+	button(vec2(170, 58), vec2(300, 64), "PACKS", () => push({ kind: "home" }), { textHeight: 20 });
 
 	let y = -40;
 	run.results.forEach((result, i) => {
