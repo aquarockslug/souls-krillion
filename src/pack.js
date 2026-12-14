@@ -1,46 +1,21 @@
-/**
- * Deep Dive pack data and answer-matching rules.
- * Pure module — imports nothing from the engine (see AGENTS.md).
- *
- * Answer rarities are taken from `wiki_rarity.json`. Some titles appear both
- * plain and with a `[slug]` suffix; the lower (better-covered) value wins.
- */
-
-/** The six tiers; an answer's category decides how deep it sinks. */
+// Rarities come from wiki_rarity.json; duplicate [slug] titles keep the lower value.
 const CATEGORIES = [
 	{ id: "plankton", name: "Plankton", points: 10, color: "#9c968a" },
-	{ id: "too-clever", name: "Too Clever", points: 15, color: "#c9a05a" },
 	{ id: "schooler", name: "Schooler", points: 30, color: "#e0913c" },
 	{ id: "rare", name: "Rare", points: 60, color: "#ff8c1a" },
 	{ id: "deep-cut", name: "Deep Cut", points: 85, color: "#ff6a2a" },
 	{ id: "krillion", name: "One in a Krillion", points: 100, color: "#ff4d14" },
 ];
-
-/**
- * Upper bounds (exclusive) for the six tiers in the answers' 0..1 rarity space.
- * Calibrated to this pack's rarity distribution so the wiki-derived values
- * spread across the tiers instead of piling into "Rare".
- */
-const TIER_CUTS = [0.415, 0.463, 0.568, 0.633, 0.75];
-
-/** Map a 0..1 rarity onto its scoring tier (0 = easiest, 1 = richest). */
+const TIER_CUTS = [0.415, 0.568, 0.633, 0.75];
 const categoryAt = (rarity = 0) => {
-	const value = Number.isFinite(rarity) ? Math.min(1, Math.max(0, rarity)) : 0;
-	const tier = TIER_CUTS.findIndex((cut) => value < cut);
-	return CATEGORIES[tier === -1 ? CATEGORIES.length - 1 : tier];
+	const r = Number.isFinite(rarity) ? Math.min(1, Math.max(0, rarity)) : 0;
+	return CATEGORIES[TIER_CUTS.filter((cut) => r >= cut).length];
 };
-
-/**
- * One answer: its text, a 0..1 rarity from the wiki analysis (higher = rarer),
- * and optional `|`-separated aliases.
- */
 const answer = (text, rarity, aliases = "") => ({
 	text,
 	category: categoryAt(rarity).id,
 	aliases: aliases ? aliases.split("|") : [],
 });
-
-/** Every question this build ships with, grouped into the three packs below. */
 const QUESTIONS = [
 	{
 		prompt: "Name an Area in Dark Souls I.",
@@ -94,11 +69,7 @@ const QUESTIONS = [
 			answer("Crossbreed Priscilla", 0.514066, "Priscilla"),
 			answer("Dark Sun Gwyndolin", 0.411221, "Gwyndolin|Dark Sun"),
 			answer("Demon Firesage", 0.499546, "Firesage"),
-			answer(
-				"Dragon Slayer Ornstein & Executioner Smough",
-				0.423664,
-				"Ornstein and Smough|Ornstein & Smough|O&S|Ornstein|Smough",
-			),
+			answer("Dragon Slayer Ornstein & Executioner Smough", 0.423664, "Ornstein and Smough|Ornstein & Smough|O&S|Ornstein|Smough"),
 			answer("Gaping Dragon", 0.521853, "Gaping"),
 			answer("Gravelord Nito", 0.43716, "Nito|Gravelord"),
 			answer("Gwyn, Lord of Cinder", 0.743119, "Gwyn|Lord of Cinder"),
@@ -660,123 +631,44 @@ const QUESTIONS = [
 		],
 	},
 ];
-
-/** Find a question by the start of its prompt (prompts are unique). */
 const byPrompt = (prompt) => {
-	const match = QUESTIONS.find((q) => q.prompt.startsWith(prompt));
-	if (!match) throw new Error(`Missing question: ${prompt}`);
-	return match;
+	const question = QUESTIONS.find((q) => q.prompt.startsWith(prompt));
+	if (!question) throw new Error(`Missing question: ${prompt}`);
+	return question;
 };
-
-/** Build one expedition: shared tiers, its own question set. */
-const makePack = (id, title, description, prompts) => ({
-	id,
-	title,
-	description,
-	seconds: 25,
-	categories: CATEGORIES,
-	questions: prompts.map((prompt) => byPrompt(prompt)),
-});
-
-/** Three shorter expeditions so every run has a different flavour. */
+const makePack = (id, title, description, prompts) => ({ id, title, description, seconds: 25, categories: CATEGORIES, questions: prompts.map(byPrompt) });
 export const PACKS = [
-	makePack("lordran", "Lordran Pack", "Places, bosses, and people.", [
-		"Name an Area",
-		"Name a Boss",
-		"Name an NPC",
-		"Name a Starting Class",
-		"Name a Covenant",
-		"Name a Key",
-		"Name a Soul Item",
-	]),
-	makePack("arsenal", "Arsenal Pack", "Rings, shields, armor, and weapons.", [
-		"Name a Ring",
-		"Name a Shield",
-		"Name a Weapon Type",
-		"Name an Armor Set",
-		"Name an Ember",
-		"Name an Upgrade Material",
-	]),
-	makePack("arcane", "Arcane Pack", "Spells, stats, and game mechanics.", [
-		"Name a Miracle",
-		"Name a Sorcery",
-		"Name a Pyromancy",
-		"Name a Spell Tool",
-		"Name a Stat",
-		"Name a Game Mechanic",
-		"Name a Multiplayer Item",
-	]),
+	makePack("lordran", "Lordran Pack", "Places, bosses, and people.", ["Name an Area", "Name a Boss", "Name an NPC", "Name a Starting Class", "Name a Covenant", "Name a Key", "Name a Soul Item"]),
+	makePack("arsenal", "Arsenal Pack", "Rings, shields, armor, and weapons.", ["Name a Ring", "Name a Shield", "Name a Weapon Type", "Name an Armor Set", "Name an Ember", "Name an Upgrade Material"]),
+	makePack("arcane", "Arcane Pack", "Spells, stats, and game mechanics.", ["Name a Miracle", "Name a Sorcery", "Name a Pyromancy", "Name a Spell Tool", "Name a Stat", "Name a Game Mechanic", "Name a Multiplayer Item"]),
 ];
-
-/** The expedition a fresh install opens with. */
 export const DEFAULT_PACK = PACKS[0];
-
-/** Case/whitespace/unicode-insensitive form used for every comparison. */
-const normalize = (text) =>
-	String(text).normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
-
-/** True when the two normalized strings are one edit apart (typo, drop/extra letter, adjacent swap). */
+const normalize = (text) => String(text).normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
 function oneOff(a, b) {
-	const left = Array.from(a);
-	const right = Array.from(b);
-	if (Math.abs(left.length - right.length) > 1) return false;
-	if (left.length === right.length) {
-		const dif = [];
-		for (let i = 0; i < left.length; i++) if (left[i] !== right[i]) dif.push(i);
-		return (
-			dif.length === 1 ||
-			(dif.length === 2 &&
-				dif[1] === dif[0] + 1 &&
-				left[dif[0]] === right[dif[1]] &&
-				left[dif[1]] === right[dif[0]])
-		);
+	const x = [...a], y = [...b];
+	if (Math.abs(x.length - y.length) > 1) return false;
+	if (x.length === y.length) {
+		const d = x.flatMap((c, i) => (c === y[i] ? [] : [i]));
+		return d.length === 1 || (d.length === 2 && d[1] === d[0] + 1 && x[d[0]] === y[d[1]] && x[d[1]] === y[d[0]]);
 	}
-	// one extra character somewhere in the longer string
-	let short = left;
-	let long = right;
-	if (short.length > long.length) [short, long] = [long, short];
-	let i = 0;
-	let j = 0;
-	let miss = 0;
-	while (i < short.length && j < long.length) {
-		if (short[i] === long[j]) {
-			i++;
-			j++;
-		} else {
-			miss++;
-			j++;
-			if (miss > 1) return false;
-		}
+	const [s, l] = x.length < y.length ? [x, y] : [y, x];
+	let i = 0, miss = 0;
+	for (let j = 0; j < l.length && i < s.length; j++) {
+		if (s[i] === l[j]) i++;
+		else if (++miss > 1) return false;
 	}
 	return true;
 }
-
 export const categoryOf = (pack, id) => pack.categories.find((c) => c.id === id);
-
 const pointsOf = (pack, answer) => categoryOf(pack, answer.category).points;
-
-/** The deepest a perfect run of this pack could sink, in points. */
 export const maxPoints = (pack) =>
 	pack.questions.reduce((sum, q) => sum + Math.max(...q.answers.map((a) => pointsOf(pack, a))), 0);
-
-/** The richest single tier, used to pick the top chime note. */
 export const maxCategoryPoints = (pack) => Math.max(1, ...pack.categories.map((c) => c.points));
-
-/**
- * Match a raw guess against a question.
- * @returns {{exact: object}|{near: object[]}|null} exact hit, near misses, or nothing.
- */
 export function matchAnswer(question, raw) {
 	const typed = normalize(raw);
-	const exact = question.answers.find((a) =>
-		[a.text, ...a.aliases].some((s) => normalize(s) === typed),
-	);
+	const exact = question.answers.find((a) => [a.text, ...a.aliases].some((s) => normalize(s) === typed));
 	if (exact) return { exact };
-	const near = question.answers.filter((a) =>
-		[a.text, ...a.aliases].some((s) => oneOff(typed, normalize(s))),
-	);
+	const near = question.answers.filter((a) => [a.text, ...a.aliases].some((s) => oneOff(typed, normalize(s))));
 	return near.length ? { near } : null;
 }
-
-/** Text icons for tiers that ship without sprite art. */
-export const TIER_GLYPHS = { "too-clever": "¿?", none: "×", default: "◈" };
+export const TIER_GLYPHS = { none: "×", default: "◈" };
